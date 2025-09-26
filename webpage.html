@@ -1,0 +1,358 @@
+    <!DOCTYPE html>
+    <html lang="en"></html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>PulsePlay</title>
+        <style>
+            /* ========== Basic Reset ========== */
+            @font-face {
+                font-family: 'Striker Personal Use Only';
+                /* Replace with the actual path to your font file */
+                src: url('Striker-Personal-Use-Only.woff2') format('woff2'),
+                         url('Striker-Personal-Use-Only.woff') format('woff');
+                font-weight: normal;
+                font-style: normal;
+            }
+
+            /* ===================== Marquee Promo Bar ===================== */
+            .marquee {
+                width: 100%;
+                overflow: hidden;
+                background: #e50914;      /* PulsePlay red */
+                color: #fff;
+                padding: 10px 0;
+                position: relative;
+                font-size: 16px;
+                font-weight: 500;
+                border-bottom: 2px solid #b20710;
+            }
+
+            .marquee p {
+                display: inline-block;
+                white-space: nowrap;
+                animation: marquee 15s linear infinite;
+            }
+
+            .marquee .highlight {
+                color: #ffeb3b;   /* bright yellow for emphasis */
+                font-weight: bold;
+            }
+
+            @keyframes marquee {
+                0%   { transform: translateX(100%); }
+                100% { transform: translateX(-100%); }
+            }
+
+            * { box-sizing: border-box; margin: 0; padding: 0; }
+            html,body { height: 100%; }
+            body {
+                font-family: "Striker Personal Use Only", Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+                background: #050506;
+                color: #e6e6e6;
+                line-height: 1.45;
+            }
+            .container { width: 95%; max-width: 1200px; margin: 0 auto; }
+
+            /* ========== Header ========== */
+            .site-header {
+                background: linear-gradient(#000,#060606);
+                border-bottom: 1px solid rgba(255,255,255,0.03);
+            }
+            .header-inner {
+                display: flex;
+                align-items: stretch;
+                gap: 100px;
+                padding: 14px 0;
+            }
+            .logo img { height: 42px; width: auto; display:block; }
+            .main-nav ul { list-style: none; display:flex; gap:18px; align-items:center; }
+            .main-nav a {
+                color: #ddd; text-decoration: none; font-size: 15px; padding: 6px 8px;
+            }
+            .main-nav a:hover { color: #ff2f2f; }
+            .header-actions { margin-left: auto; }
+            .btn {
+                display:inline-block; padding:8px 14px; border-radius:22px;
+                text-decoration:none; font-weight:600; font-size:14px;
+            }
+            .btn-primary { background:#ff2f2f; color:#fff; }
+            .btn-primary:hover { opacity:0.95; }
+
+            /* ========== HERO ========== */
+            .hero { position: relative; height: 520px; overflow: hidden; display:flex; align-items:center; justify-content: flex-start; }
+            .hero-bg {
+                position:absolute; inset:0; width:100%; height:100%; object-fit:scale-down;
+                filter: brightness(0.35) contrast(1.05);
+            }
+            .hero-overlay { position:absolute; inset:0; background: linear-gradient(90deg, rgba(5,5,5,0.7) 0%, rgba(5,5,5,0.35) 50%, rgba(5,5,5,0.9) 100%); }
+            .hero-content { position:absolute; top: 30%; left: 50px; max-width: 700px; }
+            .hero-content p { font-size: 16px; line-height: 30px !important; margin-bottom: 20px; }
+            .hero-meta { display:flex; gap:12px; align-items:center; margin-bottom:10px; color:#ffd4d4; font-weight:600; }
+            .hero-title { font-size:48px; margin:6px 0 14px; letter-spacing:1px; color:#ffb24a; text-transform:uppercase; }
+            .hero-desc { color:#ddd; margin-bottom:70px !important; font-size:15px; }
+            .hero-ctas .btn-watch {
+                background:#ff2f2f; color:#fff; margin-right:10px;
+                padding:13px 33px; border-radius:26px; display:inline-block;
+            }
+            .btn-outline {
+                background:#2A2A2D; color:#fff; padding:13px 33px; border-radius:26px;
+            }
+
+            /* ========== TRENDS ROW ========== */
+            .section-trends { padding: 36px 0; }
+            .section-trends h2 { margin-bottom:12px; font-size:22px; color:#fff; }
+            .filters { margin: 12px 0 18px; display:flex; gap:30px; flex-wrap:wrap; }
+            .chip {
+                background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.03); padding:8px 12px; border-radius:18px;
+                color:#ddd; cursor:pointer;
+                font-family: inherit; /* Ensure buttons inherit the body font */
+            }
+            .row-scroll {
+                display:flex; gap:40px; overflow-x:auto; padding-bottom:8px;
+                -webkit-overflow-scrolling: touch;
+            }
+            .row-scroll::-webkit-scrollbar { height:8px; }
+            .row-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); border-radius:8px; }
+            .movie-card {
+                min-width: 150px; width:150px; flex: 0 0 auto; background:#0f0f10; border-radius:8px; overflow:hidden; text-align:center;
+                box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+            }
+            .movie-card img { width:100%; height:220px; object-fit:cover; display:block; }
+            .movie-card p { padding:8px 6px; font-size:13px; color:#ddd; }
+
+            /* ========== MOVIES GRID ========== */
+            .section-movies { padding: 36px 0; }
+            .movies-grid {
+                display:grid;
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap:30px;
+            }
+            .movie-tile { background:#0e0e10; border-radius:10px; overflow:hidden; text-align:center; padding-bottom:8px; }
+            .movie-tile img { width:100%; height:230px; object-fit:cover; display:block; }
+            .movie-tile h3 { font-size:14px; padding:10px 10px 14px; color:#ddd; }
+
+            /* ========== FEATURED ========== */
+            .section-featured { padding: 36px 0; }
+            .featured-inner { display:flex; gap:28px; align-items:center; }
+            .featured-image img { width:100%; max-width:520px; height:auto; border-radius:12px; display:block; object-fit:cover; }
+            .featured-content { max-width:520px; }
+            .featured-content .tag { color:#ffd7b6; margin-bottom:8px; font-weight:600; }
+            .featured-content h2 { font-size:24px; margin-bottom:10px; }
+
+            /* ========== FOOTER ========== */
+            /* Footer */
+            .footer { background: #111; color: #aaa; padding: 50px 20px 20px; font-size: 14px; }
+
+            .footer-container { display: flex; flex-wrap: wrap; justify-content: space-between; max-width: 1200px; margin: 0 auto; gap: 30px; }
+
+            .footer-logo img { max-width: 120px; margin-bottom: 10px;}
+
+            .footer-logo p { font-size: 13px; color: #ccc;}
+
+            .footer-links ul,
+            .footer-extra ul { list-style: none; padding: 0; margin: 0;}
+
+            .footer-links ul li,
+            .footer-extra ul li { margin-bottom: 8px;}
+
+            .footer-links a,
+            .footer-extra a { color: #aaa; text-decoration: none; transition: color 0.3s ease;}
+
+            .footer-links a:hover,
+            .footer-extra a:hover { color: #e50914;}
+
+            .footer-contact { margin-top: 20px;}
+
+            .footer-contact p { margin: 5px 0;}
+
+            .social-icons a img { width: 20px; margin-right: 10px; filter: brightness(0) invert(1); transition: filter 0.3s ease;}
+
+            .social-icons a:hover img { filter: brightness(0) saturate(100%) invert(21%) sepia(94%) saturate(7481%) hue-rotate(355deg) brightness(90%) contrast(113%);}
+
+            .footer-bottom { border-top: 1px solid #333; text-align: center; padding-top: 15px; margin-top: 30px; font-size: 13px; color: #777;}
+
+            .site-footer { padding:30px 0; border-top:1px solid rgba(255,255,255,0.03); margin-top:36px; background:linear-gradient(#060606,#040404); }
+            .footer-inner { display:flex; gap:20px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+            .footer-logo img { height: 150px; width: 1000px; object-fit: contain; display: block; }   .footer-links a { color:#bfbfbf; text-decoration:none; margin:0 8px; font-size:14px; }
+            .footer-links a:hover { color:#ff2f2f; }
+            .copyright { font-size:13px; color:#999; }
+
+            /* ========== Responsive ========== */
+            @media (max-width: 900px) {
+                .hero-title { font-size:36px; }
+                .featured-inner { flex-direction: column; }
+                .header-inner { gap:12px; }
+                .main-nav ul { display:none; } /* mobile: hide menu for now */
+                .header-actions { margin-left: 0; }
+            }
+            @media (max-width: 520px) {
+                .hero { height:420px; }
+                .movie-card { min-width: 130px; width: 130px; }
+                .movie-tile img { height:200px; }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- HEADER -->
+         <!-- Promo Marquee Section -->
+         <div class="marquee">
+            <p>
+             🎉 Welcome to PulsePlay! Get <span class="highlight">20% OFF</span> your first subscription today — Stream Movies, Series & Music nonstop! 🎶🎬
+            </p>
+         </div>
+        <header class="site-header">
+            <div class="container header-inner">
+                <!-- Logo placeholder -->
+                <div class="logo">
+                    <a href="webpage.html"><img src="PULSEPLAY.png" alt="PulsePlay Logo"></a>
+                </div>
+                <nav class="main-nav" aria-label="Main navigation">
+                    <ul>
+                        <li><a href="webpage.html">Home</a></li>
+                        <li><a href="#">Movies</a></li>
+                        <li><a href="#">Music</a></li>
+                        <li><a href="#">Series</a></li>
+                        <li><a href="#">Subscription</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">About Us</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <a class="btn btn-primary" href="#">Create Account</a>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- HERO -->
+            <section class="hero">
+                <img class="hero-bg" src="Background Image.png" alt="Hero banner image">
+                <div class="hero-overlay"></div>
+                <div class="container hero-content">
+                    <div class="hero-meta">
+                        <span class="rating">8.5</span>
+                        <span class="meta">Action / Thriller • 1h 56m</span>
+                    </div>
+                    <h1 class="hero-title">A WORKING MAN</h1>
+                    <p class="hero-desc">
+                        Levon Cade, a former black-ops soldier turned construction worker, seeks a quiet life. But when his boss’s daughter is kidnapped he is pulled into a deadly world of trafficking and corruption.
+                    </p>
+                    <div class="hero-ctas">
+                        <a class="btn btn-watch" href="#">► Watch</a>
+                        <a class="btn btn-outline" href="#">+ Add List</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TRENDS -->
+            <section class="section-trends">
+                <div class="container">
+                        <h2>Trends Now</h2>
+                    <div class="filters">
+                        <button class="chip">Popular</button>
+                        <button class="chip">Premieres</button>
+                        <button class="chip">Recently Added</button>
+                    </div>
+                    <div class="row-scroll">
+                        <div class="movie-card"><img src="Almost Cops.png" alt="Almost Cops"><p>Almost Cops</p></div>
+                        <div class="movie-card"><img src="The Ice Road.png" alt="Ice Road Vengeance"><p>Ice Road Vengeance</p></div>
+                        <div class="movie-card"><img src="McWalter.png" alt="McWalter"><p>McWalter</p></div>
+                        <div class="movie-card"><img src="Squad 36.png" alt="Squad 36"><p>Squad 36</p></div>
+                        <div class="movie-card"><img src="Exterritorial.png" alt="Exterritorial"><p>Exterritorial</p></div>
+                        <div class="movie-card"><img src="Accountant 2.png" alt="Accountant 2"><p>Accountant 2</p></div>
+                        <div class="movie-card"><img src="Night Always Comes.png" alt="Night Always Comes"><p>Night Always Comes</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MOVIES GRID -->
+            <section class="section-movies">
+                <div class="container">
+                    <h2>Movies</h2><br>
+                    <div class="movies-grid">
+                        <article class="movie-tile"><img src="Kingdom.png" alt="Kingdom"><h3>Kingdom</h3></article>
+                        <article class="movie-tile"><img src="Blood Brothers.png" alt="Blood Brother"><h3>Blood Brother</h3></article>
+                        <article class="movie-tile"><img src="Deep Cover.png" alt="Deep Cover"><h3>Deep Cover</h3></article>
+                        <article class="movie-tile"><img src="A widow's Game.png" alt="A Widow's Game"><h3>A Widow's Game</h3></article>
+                        <article class="movie-tile"><img src="Demon City.png" alt="Demon City"><h3>Demon City</h3></article>
+                        <article class="movie-tile"><img src="Counter Strike.png" alt="Counter Strike"><h3>Counter Strike</h3></article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FEATURED -->
+            <section class="section-featured">
+                <div class="container featured-inner">
+                    <div class="featured-image">
+                        <img src="The Map That Leads to You.png" alt="The Map That Leads to You">
+                    </div>
+                    <div class="featured-content">
+                        <div class="tag">Duration • 1h 38m</div>
+                        <h2>The Map That Leads to You</h2>
+                        <p>
+                            Heather embarks on a European adventure, her journey taking an unexpected turn when she meets Jack. Their encounter opens up new possibilities which neither had anticipated.
+                        </p> <br>
+                        <div class="hero-ctas">
+                            <a class="btn btn-watch" href="#">► Watch</a>
+                            <a class="btn btn-outline" href="#">+ Add List</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <<footer class="footer">
+            <div class="footer-container">
+
+                <!-- Left: Logo + tagline -->
+                 <div class="footer-logo">
+                    <img src="Pulse play loho.png" alt="PulsePlay Logo">
+                    <p>PulsePlay - Feel the Beat. Live the Stream.</p>
+                 </div>
+
+                 <!-- Middle: Navigation links -->
+                  <div class="footer-links">
+                     <ul>
+                        <li><a href="#">Home</a></li><br>
+                        <li><a href="#">Movies</a></li><br>
+                        <li><a href="#">Music</a></li><br>
+                        <li><a href="#">Series</a></li><br>
+                        <li><a href="#">Subscription</a></li><br>
+                        <li><a href="#">Contact</a></li>
+                     </ul>
+                  </div>
+
+                <!-- Right: Policy + social + contact -->
+                        <div class="footer-extra">
+                            <ul>
+                                <li><a href="#">Privacy Policy</a></li><br>
+                                <li><a href="#">Terms & Conditions</a></li><br>
+                                <li><a href="#">Refund & Return Policy</a></li><br>
+                                <li><a href="#">Cookie Policy</a></li><br>
+                                <li><a href="#">Disclaimer</a></li><br>
+                                <li><a href="#">Accessibility Statement</a></li>
+                            </ul>
+
+                            <div class="footer-contact">
+                                <p>info@pulseplay.com</p>
+                                <p>+234 810 357 4878</p> <br>           
+                            <div class="social-icons">
+                                <a href="#" aria-label="Facebook"><img src="facebook-icon.png" alt="Facebook"></a>
+                                <a href="#" aria-label="Twitter"><img src="twitter-icon.png" alt="Twitter"></a>
+                                <a href="#" aria-label="Instagram"><img src="instagram-icon.png" alt="Instagram"></a>
+                                <a href="#" aria-label="YouTube"><img src="youtube-icon.png" alt="YouTube"></a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Bottom bar -->
+                <div class="footer-bottom">
+                    <p>© PulsePlay all rights reserved &nbsp; | &nbsp; Designed By Dreyzilla</p>
+                </div>
+    </footer>
+    </body>
+    </html>
